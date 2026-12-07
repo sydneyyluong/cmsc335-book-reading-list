@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search Results | MyShelf</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+
+  <body>
+    <header class="siteHeader">
+      <a class="logo" href="/">MyShelf</a>
+      <nav>
+        <a href="/">Home</a>
+        <a class="currentPage" href="/books">Find Books</a>
+        <a href="/tracker">My Books</a>
+      </nav>
+    </header>
+
+    <main class="pageContent">
+      <section class="resultsHeading">
+        <div>
+          <p>Open Library results</p>
+          <h1>Search Results</h1>
+        </div>
+        <a class="secondButton" href="/books">New Search</a>
+      </section>
+
+      <% if (books.length === 0) { %>
+        <section class="emptyMessage">
+          <h2>No books were found.</h2>
+          <p>Check the spelling or try a different search.</p>
+          <a class="mainButton" href="/books">Try Again</a>
+        </section>
+      <% } else { %>
+        <section class="bookGrid">
+          <% books.forEach((book) => { %>
+            <article class="bookCard">
+              <div class="coverArea">
+                <% if (book.coverUrl) { %>
+                  <img src="<%= book.coverUrl %>" alt="Cover of <%= book.title %>">
+                <% } else { %>
+                  <div class="missingCover">
+                    <span>No Cover</span>
+                  </div>
+                <% } %>
+              </div>
+
+              <div class="bookInfo">
+                <h2><%= book.title %></h2>
+                <p class="authorName">by <%= book.author %></p>
+
+                <% if (book.firstPublishYear) { %>
+                  <p class="bookDetail">
+                    First published: <%= book.firstPublishYear %>
+                  </p>
+                <% } %>
+
+                <form action="/tracker/add" method="post">
+                  <input type="hidden" name="bookId" value="<%= book.bookId %>">
+                  <input type="hidden" name="title" value="<%= book.title %>">
+                  <input type="hidden" name="author" value="<%= book.author %>">
+                  <input type="hidden" name="coverUrl" value="<%= book.coverUrl %>">
+                  <input
+                    type="hidden"
+                    name="firstPublishYear"
+                    value="<%= book.firstPublishYear %>"
+                  >
+
+                  <label>
+                    Add as
+                    <select name="readingStatus">
+                      <option value="Want to Read">Want to Read</option>
+                      <option value="Currently Reading">Currently Reading</option>
+                      <option value="Completed">Completed</option>
+                    </select>
+                  </label>
+
+                  <button class="mainButton fullButton" type="submit">
+                    Add to My Shelf
+                  </button>
+                </form>
+              </div>
+            </article>
+          <% }); %>
+        </section>
+      <% } %>
+    </main>
+
+  </body>
+</html>

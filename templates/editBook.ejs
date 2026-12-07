@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Book | MyShelf</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+
+  <body>
+    <header class="siteHeader">
+      <a class="logo" href="/">MyShelf</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/books">Find Books</a>
+        <a class="currentPage" href="/tracker">My Books</a>
+      </nav>
+    </header>
+
+    <main class="pageContent">
+      <h1>Edit Book</h1>
+      <h2><%= savedBook.title %></h2>
+      <p class="authorName">by <%= savedBook.author %></p>
+
+      <form class="simpleForm" action="/tracker/update/<%= savedBook._id %>" method="post">
+        <div class="formGroup">
+          <label for="readingStatus">Reading status</label>
+          <select id="readingStatus" name="readingStatus">
+            <option value="Want to Read"
+              <% if (savedBook.readingStatus === "Want to Read") { %>
+                selected
+              <% } %>
+            >Want to Read</option>
+
+            <option value="Currently Reading"
+              <% if (savedBook.readingStatus === "Currently Reading") { %>
+                selected
+              <% } %>
+            >Currently Reading</option>
+
+            <option value="Completed"
+              <% if (savedBook.readingStatus === "Completed") { %>
+                selected
+              <% } %>
+            >Completed</option>
+          </select>
+        </div>
+
+        <div class="formGroup">
+          <label for="currentPage">Current page</label>
+          <input type="number" id="currentPage" name="currentPage" value="<%= savedBook.currentPage %>" min="0">
+        </div>
+
+        <div class="formGroup">
+          <label for="totalPages">Total pages</label>
+          <input type="number" id="totalPages" name="totalPages" value="<%= savedBook.totalPages %>" min="0">
+        </div>
+
+        <div class="formGroup">
+          <label for="rating">Rating</label>
+          <select id="rating" name="rating">
+            <option value="0">Not rated</option>
+            <% for (let number = 1; number <= 5; number++) { %>
+              <option value="<%= number %>"
+                <% if (savedBook.rating === number) { %>
+                  selected
+                <% } %>
+              ><%= number %> out of 5</option>
+            <% } %>
+          </select>
+        </div>
+
+        <div class="formGroup">
+          <label for="review">Personal review</label>
+          <textarea id="review" name="review" rows="6"><%= savedBook.review %></textarea>
+        </div>
+
+        <div class="formButtons">
+          <a class="secondButton" href="/tracker">Cancel</a>
+          <button class="mainButton" type="submit">Save Changes</button>
+        </div>
+      </form>
+    </main>
+
+  </body>
+</html>

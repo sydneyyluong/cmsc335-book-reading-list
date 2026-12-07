@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Find Books | MyShelf</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+
+  <body>
+    <header class="siteHeader">
+      <a class="logo" href="/">MyShelf</a>
+      <nav>
+        <a href="/">Home</a>
+        <a class="currentPage" href="/books">Find Books</a>
+        <a href="/tracker">My Books</a>
+      </nav>
+    </header>
+
+    <main class="pageContent searchPage">
+      <div class="searchLayout">
+        <div class="sideBooks"></div>
+
+        <div class="searchCenter">
+          <h1>Find a Book</h1>
+          <p>Search the Open Library collection and add a book to your shelf.</p>
+
+          <form class="simpleForm" action="/books/search" method="get">
+            <div class="formGroup">
+              <label for="query">Book</label>
+              <input
+                type="search"
+                id="query"
+                name="query"
+                placeholder="Enter a title, author, subject, or ISBN"
+                required
+              >
+            </div>
+
+            <div class="formGroup">
+              <label for="searchType">Search by</label>
+              <select id="searchType" name="searchType">
+                <option value="title">Title</option>
+                <option value="author">Author</option>
+                <option value="subject">Subject</option>
+                <option value="isbn">ISBN</option>
+              </select>
+            </div>
+
+            <div class="formButtons">
+              <button class="resetButton" type="reset">Clear</button>
+              <button class="mainButton" type="submit">Search Books</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="sideBooks"></div>
+      </div>
+    </main>
+
+  </body>
+</html>

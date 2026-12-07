@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Books | MyShelf</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/client.js" defer></script>
+  </head>
+
+  <body>
+    <header class="siteHeader">
+      <a class="logo" href="/">MyShelf</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/books">Find Books</a>
+        <a class="currentPage" href="/tracker">My Books</a>
+      </nav>
+    </header>
+
+    <main class="pageContent">
+      <h1>My Books</h1>
+      <p><%= savedBooks.length %> book(s) currently on your shelf.</p>
+      <p><a class="mainButton" href="/books">Add a Book</a></p>
+
+      <% if (savedBooks.length === 0) { %>
+        <section class="emptyMessage">
+          <h2>Your shelf is waiting.</h2>
+          <p>Search for a book and add your first title.</p>
+          <a class="mainButton" href="/books">Find a Book</a>
+        </section>
+      <% } else { %>
+        <section class="savedList">
+          <% savedBooks.forEach((savedBook) => { %>
+            <article class="savedBook">
+              <div class="savedCover">
+                <% if (savedBook.coverUrl) { %>
+                  <img
+                    src="<%= savedBook.coverUrl %>"
+                    alt="Cover of <%= savedBook.title %>"
+                  >
+                <% } else { %>
+                  <div class="missingCover"><span>No Cover</span></div>
+                <% } %>
+              </div>
+
+              <div class="savedInfo">
+                <h2><%= savedBook.title %></h2>
+                <p class="authorName">by <%= savedBook.author %></p>
+                <p>Status: <%= savedBook.readingStatus %></p>
+
+                <% if (savedBook.totalPages > 0) { %>
+                  <p>
+                    Page <strong><%= savedBook.currentPage %></strong> of
+                    <strong><%= savedBook.totalPages %></strong>
+                  </p>
+                <% } else { %>
+                  <p>Current page: <strong><%= savedBook.currentPage %></strong></p>
+                <% } %>
+
+                <% if (savedBook.rating > 0) { %>
+                  <p>Rating: <strong><%= savedBook.rating %> / 5</strong></p>
+                <% } %>
+
+                <% if (savedBook.review) { %>
+                  <p class="reviewText">&ldquo;<%= savedBook.review %>&rdquo;</p>
+                <% } %>
+
+                <div class="savedActions">
+                  <a
+                    class="secondButton"
+                    href="/tracker/edit/<%= savedBook._id %>"
+                  >Edit</a>
+
+                  <form
+                    class="deleteForm"
+                    action="/tracker/delete/<%= savedBook._id %>"
+                    method="post"
+                  >
+                    <button class="deleteButton" type="submit">Remove</button>
+                  </form>
+                </div>
+              </div>
+            </article>
+          <% }); %>
+        </section>
+      <% } %>
+    </main>
+
+  </body>
+</html>

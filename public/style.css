@@ -1,0 +1,387 @@
+@import url("https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap");
+
+body {
+  margin: 0;
+  background-color: #eadfcd;
+  color: #3b2a21;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.logo {
+  font-family: "Lora", Georgia, serif;
+}
+
+h1 {
+  margin: 0.25rem 0 1rem;
+  color: #4a2c20;
+  font-size: 3rem;
+  line-height: 1.15;
+}
+
+h2 {
+  color: #4a2c20;
+}
+
+a {
+  color: #8a3f2d;
+}
+
+.siteHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 7%;
+  background-color: #3a2219;
+  border-bottom: 0.35rem solid #a95a38;
+}
+
+.logo {
+  color: #fffaf0;
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: #fffaf0;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav .currentPage {
+  color: #e4b58f;
+}
+
+.libraryBanner {
+  height: 22rem;
+  background-color: #3a2219;
+  background-image: url("/images/library-background.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.homeIntro {
+  padding: 3rem 8%;
+  background-color: #eadfcd;
+  text-align: center;
+}
+
+.homeIntro h1 {
+  font-size: 2.5rem;
+}
+
+.homeIntro p {
+  width: 32rem;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+.homeLinks,
+.formButtons,
+.savedActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.homeLinks .secondButton {
+  background-color: #fff9ef;
+}
+
+.homeLinks {
+  justify-content: center;
+}
+
+.mainButton,
+.secondButton,
+.resetButton,
+.deleteButton {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border: 0.12rem solid #4a2c20;
+  border-radius: 0.3rem;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+}
+
+.mainButton {
+  background-color: #4a2c20;
+  color: #fffaf0;
+}
+
+.mainButton:hover {
+  background-color: #6a3d2b;
+}
+
+.secondButton,
+.resetButton {
+  background-color: transparent;
+  color: #4a2c20;
+}
+
+.secondButton:hover,
+.resetButton:hover {
+  background-color: #e2d1bc;
+}
+
+.deleteButton {
+  border-color: #923c2d;
+  background-color: transparent;
+  color: #923c2d;
+}
+
+.deleteButton:hover {
+  background-color: #923c2d;
+  color: #fffaf0;
+}
+
+.pageContent {
+  width: 75%;
+  margin: 0 auto;
+  padding: 4rem 6%;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+  background-color: #f4ead9;
+  border-top: 0.4rem solid #a95a38;
+}
+
+.homeSteps {
+  width: 88%;
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+
+.homeSteps h2 {
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.stepList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.step {
+  width: 20rem;
+  padding: 1.5rem;
+  background-color: #fff9ef;
+  border: 0.1rem solid #8b6a55;
+}
+
+.simpleForm {
+  width: 80%;
+  margin-top: 2rem;
+  padding: 2rem;
+  background-color: #fffaf0;
+  border: 0.1rem solid #d1c4b1;
+}
+
+.searchPage {
+  text-align: center;
+}
+
+.searchLayout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.sideBooks {
+  width: 15rem;
+  height: 42rem;
+  background-image: url("/images/bookshelf-side.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.searchCenter {
+  width: 42rem;
+}
+
+.searchCenter .simpleForm {
+  margin: 2rem auto 0;
+  text-align: left;
+}
+
+.searchPage .formButtons {
+  justify-content: center;
+}
+
+.formGroup {
+  margin-bottom: 1.25rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #4a2c20;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 0.1rem solid #8f897d;
+  border-radius: 0.2rem;
+  background-color: #fffef9;
+  color: #3b2a21;
+  font: inherit;
+}
+
+.formButtons {
+  justify-content: flex-end;
+}
+
+.resultsHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 0.15rem solid #b9aa94;
+}
+
+.bookGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.bookCard {
+  display: flex;
+  flex-direction: column;
+  width: 21rem;
+  background-color: #fffaf0;
+  border: 0.1rem solid #d1c4b1;
+}
+
+.coverArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 17rem;
+  padding: 1.5rem;
+  background-color: #dfd5c5;
+}
+
+.coverArea img,
+.savedCover img {
+  display: block;
+  width: 10rem;
+  border: 0.25rem solid #fffaf0;
+}
+
+.missingCover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 9rem;
+  height: 13rem;
+  padding: 1rem;
+  background-color: #6a4635;
+  color: #fffaf0;
+  font-family: "Lora", Georgia, serif;
+  text-align: center;
+}
+
+.bookInfo {
+  padding: 1.5rem;
+}
+
+.bookInfo h2,
+.savedInfo h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.authorName {
+  margin-top: 0.3rem;
+  color: #6c594b;
+  font-style: italic;
+}
+
+.bookDetail {
+  font-size: 0.9rem;
+}
+
+.fullButton {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.emptyMessage {
+  width: 70%;
+  margin: 3rem auto;
+  padding: 3rem;
+  background-color: #fffaf0;
+  border: 0.1rem solid #d1c4b1;
+  text-align: center;
+}
+
+.savedList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.savedBook {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: #fffaf0;
+  border: 0.1rem solid #b9aa94;
+}
+
+.savedCover {
+  width: 8rem;
+}
+
+.savedCover img {
+  width: 7rem;
+}
+
+.savedCover .missingCover {
+  width: 7rem;
+  height: 10rem;
+}
+
+.savedInfo {
+  width: 70%;
+}
+
+.reviewText {
+  color: #594b40;
+  font-family: "Lora", Georgia, serif;
+}
+
+.savedActions {
+  margin: 0;
+}
+

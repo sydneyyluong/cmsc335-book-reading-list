@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %> | MyShelf</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+
+  <body>
+    <header class="siteHeader">
+      <a class="logo" href="/">MyShelf</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/books">Find Books</a>
+        <a href="/tracker">My Books</a>
+      </nav>
+    </header>
+
+    <main class="pageContent">
+      <section class="emptyMessage">
+        <p>Something went wrong</p>
+        <h1><%= title %></h1>
+        <p><%= message %></p>
+        <a class="mainButton" href="/">Return Home</a>
+      </section>
+    </main>
+
+  </body>
+</html>
