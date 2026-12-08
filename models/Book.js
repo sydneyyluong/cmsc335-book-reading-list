@@ -9,10 +9,18 @@ const booksSchema = new mongoose.Schema({
       type: String,
       required: true,
    },
+   totalPages: {
+       type: Number,
+   },
+   review: {
+        type: Number,
+   },
    notes: {
       type: String,
+   },
+   coverURL: {
+        type: String,
    }
-   //Potentially more fields if needed, just lmk
 });
 
 const Book = mongoose.model("Book", booksSchema);
