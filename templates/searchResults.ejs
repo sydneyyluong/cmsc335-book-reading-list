@@ -50,12 +50,6 @@
                 <h2><%= book.title %></h2>
                 <p class="authorName">by <%= book.author %></p>
 
-                <% if (book.firstPublishYear) { %>
-                  <p class="bookDetail">
-                    First published: <%= book.firstPublishYear %>
-                  </p>
-                <% } %>
-
                 <form action="/tracker/add" method="post">
                   <input type="hidden" name="title" value="<%= book.title %>">
                   <input type="hidden" name="author" value="<%= book.author %>">
