@@ -3,14 +3,14 @@ require("dotenv").config({
    path: path.resolve(__dirname, "credentialsDontPost/.env"),
 });
 const mongoose = require("mongoose");
-const Book = require("./models/book.js");
+const Book = require("./models/Book.js");
 
-async function lookupBookByTitle(bookTitle){ 
+async function lookupBookByTitle(title){
    try {
       await mongoose.connect(process.env.MONGO_CONNECTION_STRING);
 
-      console.log(`Looking for bookTitle ${bookTitle}`);
-      let filter = { bookTitle: bookTitle };
+      console.log(`Looking for title ${title}`);
+      let filter = { title: title };
       const result = await Book.findOne(filter);
       return result;
 
@@ -24,4 +24,3 @@ async function lookupBookByTitle(bookTitle){
 module.exports = {
     lookupBookByTitle
  };
- 

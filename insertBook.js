@@ -3,20 +3,19 @@ require("dotenv").config({
    path: path.resolve(__dirname, "credentialsDontPost/.env"),
 });
 const mongoose = require("mongoose");
-const Book = require("./models/book.js");
+const Book = require("./models/Book.js");
 
-async function insertBook(bookTitle, author, totalPages, rating, notes, coverURL) {
+async function insertBook(title, author, totalPages, review, coverUrl) {
     try {
        await mongoose.connect(process.env.MONGO_CONNECTION_STRING);
 
        await Book.create({
-        bookTitle: bookTitle,
-        author: author,
-        totalPages: `${totalPages}`,
-        rating: `${rating}`,
-        notes: notes,
-        coverURL: coverURL,
-        });
+          title: title,
+          author: author,
+          totalPages: totalPages,
+          review: review,
+          coverUrl: coverUrl
+       });
     }
     catch(err){
         console.log(err);
