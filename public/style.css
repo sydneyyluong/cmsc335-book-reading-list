@@ -257,19 +257,18 @@ textarea {
 
 .resultsHeading {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
   margin-bottom: 2rem;
   border-bottom: 0.15rem solid #b9aa94;
 }
 
 .bookGrid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 21rem 21rem 21rem;
   justify-content: center;
-  gap: 1.5rem;
+  row-gap: 1.5rem;
+  column-gap: 1.5rem;
 }
 
 .bookCard {
@@ -323,10 +322,6 @@ textarea {
   margin-top: 0.3rem;
   color: #6c594b;
   font-style: italic;
-}
-
-.bookDetail {
-  font-size: 0.9rem;
 }
 
 .fullButton {

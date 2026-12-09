@@ -15,9 +15,9 @@ async function searchBooks(searchText, searchType) {
 
   url.searchParams.set(
     "fields",
-    "title,author_name,cover_i,number_of_pages_median"
+    "title,author_name,cover_i,number_of_pages_median",
   );
-  url.searchParams.set("limit", "5");
+  url.searchParams.set("limit", "30");
 
   const response = await fetch(url);
 
@@ -48,7 +48,7 @@ async function searchBooks(searchText, searchType) {
       title: book.title,
       author: author,
       coverUrl: coverUrl,
-      totalPages: totalPages
+      totalPages: totalPages,
     };
   });
 }
