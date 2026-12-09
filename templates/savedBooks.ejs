@@ -47,19 +47,9 @@
               <div class="savedInfo">
                 <h2><%= savedBook.title %></h2>
                 <p class="authorName">by <%= savedBook.author %></p>
-                <p>Status: <%= savedBook.readingStatus %></p>
 
                 <% if (savedBook.totalPages > 0) { %>
-                  <p>
-                    Page <strong><%= savedBook.currentPage %></strong> of
-                    <strong><%= savedBook.totalPages %></strong>
-                  </p>
-                <% } else { %>
-                  <p>Current page: <strong><%= savedBook.currentPage %></strong></p>
-                <% } %>
-
-                <% if (savedBook.rating > 0) { %>
-                  <p>Rating: <strong><%= savedBook.rating %> / 5</strong></p>
+                  <p>Total pages: <strong><%= savedBook.totalPages %></strong></p>
                 <% } %>
 
                 <% if (savedBook.review) { %>

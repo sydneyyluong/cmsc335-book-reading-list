@@ -3,7 +3,7 @@ require("dotenv").config({
    path: path.resolve(__dirname, "credentialsDontPost/.env"),
 });
 const mongoose = require("mongoose");
-const Book = require("./models/book.js");
+const Book = require("./models/Book.js");
 
 async function lookupBooksByAuthor(author) {
     try {
